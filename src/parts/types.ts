@@ -114,6 +114,8 @@ export interface PartDef {
   /** Antippen/Taste T: Eigenschaft weiterschalten (Weiche, Kanal, Ton …). */
   cycleProp?(props: PartProps): PartProps;
   propLabel?(props: PartProps): string;
+  /** Darf auch bei fest eingebauten Teilen und während der Simulation umgeschaltet werden. */
+  toggleable?: boolean;
   buildVisual(props: PartProps, mats: Materials): Object3D;
   buildPhysics(props: PartProps): PhysicsSpec;
   /** Wird jeden Physikschritt aufgerufen, solange eine Murmel in einer Zone ist. */

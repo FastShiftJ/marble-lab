@@ -33,7 +33,7 @@ export class CameraRig {
   }
 
   frame(center: THREE.Vector3, span: number, instant = false): void {
-    const dist = Math.max(8, span * 1.35);
+    const dist = Math.max(8, span * 1.15);
     const target = center.clone().add(new THREE.Vector3(0, span * 0.08, 0));
     const pos = target.clone().add(new THREE.Vector3(0.55, 0.62, 0.78).normalize().multiplyScalar(dist));
     if (instant) {
