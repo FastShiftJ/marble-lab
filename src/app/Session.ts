@@ -124,9 +124,22 @@ export class Session {
     const startLevel = this.suggestedLevel();
     this.editor.setLevel(startLevel);
     deps.rig.setAutoRotate(0);
-    deps.rig.frame(stage.center.setY(startLevel * LEVEL_H * 0.5), Math.max(grid.w, grid.d));
+    if (mode.kind === 'sandbox' && this.track.parts.length) this.frameTrack();
+    else deps.rig.frame(stage.center.setY(startLevel * LEVEL_H * 0.5), Math.max(grid.w, grid.d));
     this.hud.setFollow(deps.follow());
     this.changed();
+  }
+
+  /** Kamera auf die aktuelle Bahn ausrichten (nach Laden/Import). */
+  private frameTrack(): void {
+    const parts = this.track.parts;
+    if (!parts.length) return;
+    const box = new THREE.Box3();
+    for (const p of parts) box.expandByPoint(new THREE.Vector3(p.x, p.y * LEVEL_H, p.z));
+    box.expandByScalar(1);
+    const size = box.getSize(new THREE.Vector3());
+    this.deps.rig.frame(box.getCenter(new THREE.Vector3()), Math.max(size.x, size.z, size.y * 1.4));
+    this.editor.setLevel(this.suggestedLevel());
   }
 
   private draftValid(): boolean {
@@ -525,6 +538,7 @@ export class Session {
         this.editor.select(null);
         this.changed();
         this.hud.toast(`„${slot.name}“ geladen`);
+        this.frameTrack();
         break;
       }
       case 'share':
@@ -540,6 +554,7 @@ export class Session {
         this.editor.select(null);
         this.changed();
         this.hud.toast(`„${res.name}“ importiert`);
+        this.frameTrack();
         break;
       }
     }
