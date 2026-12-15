@@ -1,0 +1,54 @@
+{
+  "id": 7,
+  "name": "Weichensteller",
+  "hint": "Weiche antippen schaltet sie um",
+  "grid": {
+    "w": 5,
+    "d": 6,
+    "h": 4
+  },
+  "parts": [
+    {
+      "type": "start",
+      "x": 1,
+      "y": 1,
+      "z": 1,
+      "props": {
+        "marble": "glass"
+      }
+    },
+    {
+      "type": "slope",
+      "x": 2,
+      "y": 1,
+      "z": 1
+    },
+    {
+      "type": "switch",
+      "x": 3,
+      "y": 0,
+      "z": 1,
+      "props": {
+        "state": 0
+      }
+    },
+    {
+      "type": "goal",
+      "x": 3,
+      "y": 0,
+      "z": 4,
+      "rot": 3
+    }
+  ],
+  "inventory": {
+    "straight": 3
+  },
+  "par": 2,
+  "crystals": [
+    [
+      3.07,
+      -0.2,
+      2.88
+    ]
+  ]
+}

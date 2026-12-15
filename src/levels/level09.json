@@ -1,0 +1,81 @@
+{
+  "id": 9,
+  "name": "Überschlag",
+  "hint": "Mit genug Schwung über Kopf",
+  "grid": {
+    "w": 13,
+    "d": 4,
+    "h": 9
+  },
+  "parts": [
+    {
+      "type": "start",
+      "x": 1,
+      "y": 6,
+      "z": 1,
+      "props": {
+        "marble": "glass"
+      }
+    },
+    {
+      "type": "slope",
+      "x": 2,
+      "y": 6,
+      "z": 1
+    },
+    {
+      "type": "slope",
+      "x": 3,
+      "y": 5,
+      "z": 1
+    },
+    {
+      "type": "slope",
+      "x": 4,
+      "y": 4,
+      "z": 1
+    },
+    {
+      "type": "slope",
+      "x": 5,
+      "y": 3,
+      "z": 1
+    },
+    {
+      "type": "slope",
+      "x": 6,
+      "y": 2,
+      "z": 1
+    },
+    {
+      "type": "slope",
+      "x": 7,
+      "y": 1,
+      "z": 1
+    },
+    {
+      "type": "straight",
+      "x": 8,
+      "y": 0,
+      "z": 1
+    },
+    {
+      "type": "goal",
+      "x": 11,
+      "y": 0,
+      "z": 2
+    }
+  ],
+  "inventory": {
+    "loop": 1,
+    "straight": 2
+  },
+  "par": 1,
+  "crystals": [
+    [
+      9.67,
+      1.17,
+      1.32
+    ]
+  ]
+}

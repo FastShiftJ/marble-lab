@@ -377,7 +377,7 @@ export class Session {
         stars,
         criteria: [
           { ok: true, text: 'Ziel erreicht' },
-          { ok: res.par, text: `Höchstens ${L.par} Teile (${used} verwendet)` },
+          { ok: res.par, text: `Höchstens ${L.par} ${L.par === 1 ? "Teil" : "Teile"} (${used} verwendet)` },
           { ok: res.crystals, text: L.crystals.length ? `Alle Kristalle (${this.crystalTaken.size}/${L.crystals.length})` : 'Keine Kristalle in diesem Level' },
         ],
         improved,

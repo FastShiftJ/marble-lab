@@ -8,7 +8,8 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "verify-levels": "tsx scripts/verify-levels.ts"
+    "levels": "tsx scripts/build-levels.ts",
+    "verify-levels": "tsx scripts/build-levels.ts --check"
   },
   "dependencies": {
     "@dimforge/rapier3d-compat": "^0.21.0",

@@ -1,0 +1,45 @@
+{
+  "id": 4,
+  "name": "Kristallsuche",
+  "hint": "Der kürzeste Weg ist nicht der glänzendste",
+  "grid": {
+    "w": 8,
+    "d": 5,
+    "h": 6
+  },
+  "parts": [
+    {
+      "type": "start",
+      "x": 1,
+      "y": 3,
+      "z": 1,
+      "props": {
+        "marble": "glass"
+      }
+    },
+    {
+      "type": "goal",
+      "x": 6,
+      "y": 0,
+      "z": 1
+    }
+  ],
+  "inventory": {
+    "slope": 3,
+    "curve": 5,
+    "straight": 3
+  },
+  "par": 8,
+  "crystals": [
+    [
+      2.29,
+      1.95,
+      1
+    ],
+    [
+      4.1,
+      0.22,
+      3.05
+    ]
+  ]
+}

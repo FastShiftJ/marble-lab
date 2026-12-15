@@ -1,0 +1,50 @@
+{
+  "id": 14,
+  "name": "Melodie",
+  "hint": "Lass die Klangstäbe spielen",
+  "grid": {
+    "w": 10,
+    "d": 1,
+    "h": 6
+  },
+  "parts": [
+    {
+      "type": "start",
+      "x": 1,
+      "y": 3,
+      "z": 0,
+      "props": {
+        "marble": "glass"
+      }
+    },
+    {
+      "type": "goal",
+      "x": 8,
+      "y": 0,
+      "z": 0
+    }
+  ],
+  "inventory": {
+    "slope": 3,
+    "bell": 3,
+    "straight": 1
+  },
+  "par": 6,
+  "crystals": [
+    [
+      1.59,
+      2.78,
+      0
+    ],
+    [
+      2.95,
+      1.79,
+      0
+    ],
+    [
+      4.98,
+      1.39,
+      0
+    ]
+  ]
+}

@@ -1,13 +1,39 @@
 {
   "id": 1,
   "name": "Erster Schubs",
-  "hint": "Verbinde Start und Ziel",
-  "grid": { "w": 6, "d": 3, "h": 4 },
+  "hint": "Gefälle gibt Schwung",
+  "grid": {
+    "w": 6,
+    "d": 3,
+    "h": 4
+  },
   "parts": [
-    { "type": "start", "x": 0, "y": 0, "z": 1 },
-    { "type": "goal", "x": 5, "y": 0, "z": 1 }
+    {
+      "type": "start",
+      "x": 1,
+      "y": 1,
+      "z": 1,
+      "props": {
+        "marble": "glass"
+      }
+    },
+    {
+      "type": "goal",
+      "x": 4,
+      "y": 0,
+      "z": 1
+    }
   ],
-  "inventory": { "straight": 6 },
-  "par": 4,
-  "crystals": [[3, 0, 1]]
+  "inventory": {
+    "slope": 1,
+    "straight": 2
+  },
+  "par": 2,
+  "crystals": [
+    [
+      1.8,
+      0.63,
+      1
+    ]
+  ]
 }

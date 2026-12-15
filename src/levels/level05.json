@@ -1,0 +1,75 @@
+{
+  "id": 5,
+  "name": "Volle Kraft",
+  "hint": "Ohne Gefälle braucht es einen Booster",
+  "grid": {
+    "w": 11,
+    "d": 1,
+    "h": 3
+  },
+  "parts": [
+    {
+      "type": "start",
+      "x": 1,
+      "y": 0,
+      "z": 0,
+      "props": {
+        "marble": "glass"
+      }
+    },
+    {
+      "type": "straight",
+      "x": 3,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "type": "straight",
+      "x": 4,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "type": "straight",
+      "x": 5,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "type": "straight",
+      "x": 6,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "type": "straight",
+      "x": 7,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "type": "straight",
+      "x": 8,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "type": "goal",
+      "x": 9,
+      "y": 0,
+      "z": 0
+    }
+  ],
+  "inventory": {
+    "booster": 1,
+    "straight": 1
+  },
+  "par": 1,
+  "crystals": [
+    [
+      6.6,
+      -0.05,
+      0
+    ]
+  ]
+}

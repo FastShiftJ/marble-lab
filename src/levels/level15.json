@@ -1,0 +1,58 @@
+{
+  "id": 15,
+  "name": "Stahlhart",
+  "hint": "Schwere Murmeln brauchen mehr Anschub",
+  "grid": {
+    "w": 10,
+    "d": 4,
+    "h": 6
+  },
+  "parts": [
+    {
+      "type": "start",
+      "x": 1,
+      "y": 3,
+      "z": 1,
+      "props": {
+        "marble": "steel"
+      }
+    },
+    {
+      "type": "slope",
+      "x": 2,
+      "y": 3,
+      "z": 1
+    },
+    {
+      "type": "slope",
+      "x": 3,
+      "y": 2,
+      "z": 1
+    },
+    {
+      "type": "slope",
+      "x": 4,
+      "y": 1,
+      "z": 1
+    },
+    {
+      "type": "goal",
+      "x": 8,
+      "y": 0,
+      "z": 2
+    }
+  ],
+  "inventory": {
+    "booster": 1,
+    "loop": 1,
+    "straight": 1
+  },
+  "par": 2,
+  "crystals": [
+    [
+      6.51,
+      1.04,
+      1.56
+    ]
+  ]
+}

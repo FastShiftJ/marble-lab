@@ -1,0 +1,62 @@
+{
+  "id": 12,
+  "name": "Hoch hinaus",
+  "hint": "Trampolin und Trichter",
+  "grid": {
+    "w": 9,
+    "d": 1,
+    "h": 5
+  },
+  "parts": [
+    {
+      "type": "start",
+      "x": 1,
+      "y": 2,
+      "z": 0,
+      "props": {
+        "marble": "glass"
+      }
+    },
+    {
+      "type": "slope",
+      "x": 2,
+      "y": 2,
+      "z": 0
+    },
+    {
+      "type": "slope",
+      "x": 3,
+      "y": 1,
+      "z": 0
+    },
+    {
+      "type": "funnel",
+      "x": 6,
+      "y": 2,
+      "z": 0
+    },
+    {
+      "type": "slope",
+      "x": 6,
+      "y": 1,
+      "z": 0
+    },
+    {
+      "type": "goal",
+      "x": 7,
+      "y": 0,
+      "z": 0
+    }
+  ],
+  "inventory": {
+    "trampoline": 1
+  },
+  "par": 1,
+  "crystals": [
+    [
+      1.67,
+      1.74,
+      0
+    ]
+  ]
+}

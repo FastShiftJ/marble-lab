@@ -42,9 +42,11 @@ export const trampoline: PartDef = {
   initState: () => ({ hit: -10 }),
   onZone: (ctx) => {
     if (ctx.marble.cooldown.tramp) return;
-    if (ctx.localVel.y > 1.5) return;
+    const launch = LAUNCH * ctx.marble.bounce;
+    // bereits nach oben unterwegs (z. B. Gummi, das selbst abprallt) → nicht doppelt anstoßen
+    if (ctx.localVel.y > launch * 0.7) return;
     const v = ctx.localVel.clone();
-    v.y = LAUNCH * ctx.marble.bounce;
+    v.y = launch;
     ctx.setLocalVel(v);
     ctx.marble.cooldown.tramp = 0.3;
     ctx.state.hit = ctx.sim.time;

@@ -1,0 +1,40 @@
+{
+  "id": 2,
+  "name": "Um die Ecke",
+  "hint": "Kurven lenken die Murmel",
+  "grid": {
+    "w": 6,
+    "d": 5,
+    "h": 4
+  },
+  "parts": [
+    {
+      "type": "start",
+      "x": 1,
+      "y": 1,
+      "z": 1,
+      "props": {
+        "marble": "glass"
+      }
+    },
+    {
+      "type": "goal",
+      "x": 4,
+      "y": 0,
+      "z": 3
+    }
+  ],
+  "inventory": {
+    "slope": 1,
+    "curve": 3,
+    "straight": 2
+  },
+  "par": 4,
+  "crystals": [
+    [
+      3.09,
+      -0.2,
+      1.42
+    ]
+  ]
+}

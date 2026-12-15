@@ -1,0 +1,58 @@
+{
+  "id": 19,
+  "name": "Großer Fall",
+  "hint": "Spirale, Trichter, Portal",
+  "grid": {
+    "w": 11,
+    "d": 7,
+    "h": 11
+  },
+  "parts": [
+    {
+      "type": "start",
+      "x": 1,
+      "y": 8,
+      "z": 1,
+      "props": {
+        "marble": "glass"
+      }
+    },
+    {
+      "type": "straight",
+      "x": 8,
+      "y": 0,
+      "z": 4
+    },
+    {
+      "type": "goal",
+      "x": 9,
+      "y": 0,
+      "z": 4
+    }
+  ],
+  "inventory": {
+    "spiral": 1,
+    "straight": 2,
+    "funnel": 1,
+    "slope": 2,
+    "teleporter": 2
+  },
+  "par": 6,
+  "crystals": [
+    [
+      2.74,
+      7.73,
+      1.01
+    ],
+    [
+      2.56,
+      5.23,
+      2.01
+    ],
+    [
+      3,
+      0.86,
+      4.45
+    ]
+  ]
+}

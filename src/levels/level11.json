@@ -1,0 +1,46 @@
+{
+  "id": 11,
+  "name": "Trichterfalle",
+  "hint": "Von oben hinein, unten wieder heraus",
+  "grid": {
+    "w": 4,
+    "d": 1,
+    "h": 6
+  },
+  "parts": [
+    {
+      "type": "start",
+      "x": 0,
+      "y": 3,
+      "z": 0,
+      "props": {
+        "marble": "glass"
+      }
+    },
+    {
+      "type": "straight",
+      "x": 1,
+      "y": 3,
+      "z": 0
+    },
+    {
+      "type": "goal",
+      "x": 3,
+      "y": 0,
+      "z": 0
+    }
+  ],
+  "inventory": {
+    "funnel": 1,
+    "slope": 1,
+    "straight": 1
+  },
+  "par": 2,
+  "crystals": [
+    [
+      0.85,
+      2.8,
+      0
+    ]
+  ]
+}

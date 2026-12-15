@@ -1,0 +1,98 @@
+{
+  "id": 17,
+  "name": "Holzweg",
+  "hint": "Holz bremst schnell – plane Booster ein",
+  "grid": {
+    "w": 15,
+    "d": 1,
+    "h": 4
+  },
+  "parts": [
+    {
+      "type": "start",
+      "x": 1,
+      "y": 1,
+      "z": 0,
+      "props": {
+        "marble": "wood"
+      }
+    },
+    {
+      "type": "slope",
+      "x": 2,
+      "y": 1,
+      "z": 0
+    },
+    {
+      "type": "straight",
+      "x": 3,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "type": "straight",
+      "x": 4,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "type": "straight",
+      "x": 6,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "type": "straight",
+      "x": 7,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "type": "straight",
+      "x": 8,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "type": "straight",
+      "x": 10,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "type": "straight",
+      "x": 11,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "type": "straight",
+      "x": 12,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "type": "goal",
+      "x": 13,
+      "y": 0,
+      "z": 0
+    }
+  ],
+  "inventory": {
+    "booster": 2,
+    "straight": 2
+  },
+  "par": 2,
+  "crystals": [
+    [
+      2.96,
+      -0.2,
+      0
+    ],
+    [
+      9.94,
+      0.34,
+      0
+    ]
+  ]
+}

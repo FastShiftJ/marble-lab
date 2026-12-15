@@ -1,0 +1,63 @@
+{
+  "id": 6,
+  "name": "Schanze",
+  "hint": "Anlauf nehmen und springen",
+  "grid": {
+    "w": 12,
+    "d": 1,
+    "h": 5
+  },
+  "parts": [
+    {
+      "type": "start",
+      "x": 1,
+      "y": 2,
+      "z": 0,
+      "props": {
+        "marble": "glass"
+      }
+    },
+    {
+      "type": "slope",
+      "x": 2,
+      "y": 2,
+      "z": 0
+    },
+    {
+      "type": "slope",
+      "x": 3,
+      "y": 1,
+      "z": 0
+    },
+    {
+      "type": "straight",
+      "x": 8,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "type": "straight",
+      "x": 9,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "type": "goal",
+      "x": 10,
+      "y": 0,
+      "z": 0
+    }
+  ],
+  "inventory": {
+    "booster": 1,
+    "ramp": 1
+  },
+  "par": 2,
+  "crystals": [
+    [
+      3.64,
+      -0.12,
+      0
+    ]
+  ]
+}

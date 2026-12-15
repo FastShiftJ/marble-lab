@@ -1,0 +1,68 @@
+{
+  "id": 18,
+  "name": "Zwillinge",
+  "hint": "Beide Murmeln müssen ins Ziel",
+  "grid": {
+    "w": 8,
+    "d": 7,
+    "h": 6
+  },
+  "parts": [
+    {
+      "type": "start",
+      "x": 1,
+      "y": 3,
+      "z": 1,
+      "props": {
+        "marble": "glass"
+      }
+    },
+    {
+      "type": "straight",
+      "x": 4,
+      "y": 0,
+      "z": 3,
+      "rot": 3
+    },
+    {
+      "type": "goal",
+      "x": 4,
+      "y": 0,
+      "z": 4,
+      "rot": 3
+    },
+    {
+      "type": "start",
+      "x": 1,
+      "y": 3,
+      "z": 5,
+      "props": {
+        "marble": "steel"
+      }
+    },
+    {
+      "type": "goal",
+      "x": 6,
+      "y": 0,
+      "z": 5
+    }
+  ],
+  "inventory": {
+    "slope": 6,
+    "curve": 2,
+    "straight": 2
+  },
+  "par": 8,
+  "crystals": [
+    [
+      2.37,
+      1.86,
+      1
+    ],
+    [
+      1.95,
+      2.44,
+      5
+    ]
+  ]
+}

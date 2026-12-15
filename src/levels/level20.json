@@ -1,0 +1,62 @@
+{
+  "id": 20,
+  "name": "Meisterwerk",
+  "hint": "Alles, was du gelernt hast",
+  "grid": {
+    "w": 18,
+    "d": 9,
+    "h": 12
+  },
+  "parts": [
+    {
+      "type": "start",
+      "x": 3,
+      "y": 9,
+      "z": 1,
+      "props": {
+        "marble": "glass"
+      }
+    },
+    {
+      "type": "goal",
+      "x": 1,
+      "y": 0,
+      "z": 7,
+      "rot": 2
+    }
+  ],
+  "inventory": {
+    "slope": 4,
+    "bell": 2,
+    "spiral": 1,
+    "curve": 2,
+    "booster": 1,
+    "loop": 1,
+    "straight": 4,
+    "conveyor": 1,
+    "teleporter": 2
+  },
+  "par": 16,
+  "crystals": [
+    [
+      6.64,
+      7.8,
+      1
+    ],
+    [
+      7.15,
+      4.51,
+      1.13
+    ],
+    [
+      10.36,
+      3.73,
+      4.92
+    ],
+    [
+      15.62,
+      4.88,
+      5.05
+    ]
+  ]
+}

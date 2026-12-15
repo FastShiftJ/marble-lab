@@ -1,0 +1,57 @@
+{
+  "id": 16,
+  "name": "Gummiball",
+  "hint": "Gummi springt höher",
+  "grid": {
+    "w": 10,
+    "d": 1,
+    "h": 6
+  },
+  "parts": [
+    {
+      "type": "start",
+      "x": 1,
+      "y": 2,
+      "z": 0,
+      "props": {
+        "marble": "rubber"
+      }
+    },
+    {
+      "type": "slope",
+      "x": 2,
+      "y": 2,
+      "z": 0
+    },
+    {
+      "type": "slope",
+      "x": 3,
+      "y": 1,
+      "z": 0
+    },
+    {
+      "type": "funnel",
+      "x": 6,
+      "y": 3,
+      "z": 0
+    },
+    {
+      "type": "goal",
+      "x": 8,
+      "y": 0,
+      "z": 0
+    }
+  ],
+  "inventory": {
+    "trampoline": 1,
+    "slope": 3
+  },
+  "par": 3,
+  "crystals": [
+    [
+      1.5,
+      1.8,
+      0
+    ]
+  ]
+}

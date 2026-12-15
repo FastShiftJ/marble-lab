@@ -1,0 +1,51 @@
+{
+  "id": 13,
+  "name": "Portal",
+  "hint": "Gleiche Farbe = verbunden",
+  "grid": {
+    "w": 9,
+    "d": 7,
+    "h": 4
+  },
+  "parts": [
+    {
+      "type": "start",
+      "x": 1,
+      "y": 1,
+      "z": 1,
+      "props": {
+        "marble": "glass"
+      }
+    },
+    {
+      "type": "slope",
+      "x": 2,
+      "y": 1,
+      "z": 1
+    },
+    {
+      "type": "straight",
+      "x": 6,
+      "y": 0,
+      "z": 5
+    },
+    {
+      "type": "goal",
+      "x": 7,
+      "y": 0,
+      "z": 5
+    }
+  ],
+  "inventory": {
+    "teleporter": 2,
+    "straight": 2
+  },
+  "par": 2,
+  "crystals": [
+    [
+      5.96,
+      -0.2,
+      5
+    ]
+  ]
+}
