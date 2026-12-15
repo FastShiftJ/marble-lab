@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import type { Materials } from './materials';
-import { TRACK_H, TRACK_T, TRACK_W, type BoxSpec, type Quat, type Vec3 } from './types';
+import { TRACK_H, TRACK_T, TRACK_W, type BoxSpec, type Quat, type StripSpec, type Vec3 } from './types';
 
 export interface Frame {
   p: THREE.Vector3;
@@ -185,8 +185,40 @@ export function quatFromBasis(t: THREE.Vector3, up: THREE.Vector3, side: THREE.V
   return [q.x, q.y, q.z, q.w];
 }
 
+/** Tiefe, um die die Boden-Boxen unter dem Kollisionsstreifen liegen (nur Sicherheitsnetz). */
+const NET_DROP = 0.02;
+
+/** Boden-Kollisionsstreifen: zwei Dreiecke pro Segment, Oberkante exakt auf der Bahnoberfläche. */
+export function trackStrip(frames: Frame[], opts: TrackOpts = {}): StripSpec {
+  const w = (opts.width ?? TRACK_W) / 2 + TRACK_T;
+  const verts: number[] = [];
+  const indices: number[] = [];
+  for (const f of frames) {
+    at(f, -w, 0, tmpA);
+    at(f, w, 0, tmpB);
+    verts.push(tmpA.x, tmpA.y, tmpA.z, tmpB.x, tmpB.y, tmpB.z);
+  }
+  for (let i = 0; i < frames.length - 1; i++) {
+    const a = 2 * i;
+    // Dreiecke so gewickelt, dass die Normale entlang "up" zeigt
+    indices.push(a, a + 2, a + 1, a + 1, a + 2, a + 3);
+  }
+  // Wicklung prüfen und ggf. umdrehen
+  const v = (k: number) => new THREE.Vector3(verts[k * 3], verts[k * 3 + 1], verts[k * 3 + 2]);
+  const n = v(indices[1]).sub(v(indices[0])).cross(v(indices[2]).sub(v(indices[0])));
+  if (n.dot(frames[0].up) < 0) {
+    for (let i = 0; i < indices.length; i += 3) [indices[i + 1], indices[i + 2]] = [indices[i + 2], indices[i + 1]];
+  }
+  return { verts, indices, friction: opts.friction, restitution: opts.restitution };
+}
+
+/** Komplette Physik einer Rinne: Streifen + Box-Wände + tiefer liegende Boden-Boxen. */
+export function trackPhysics(frames: Frame[], opts: TrackOpts = {}): { colliders: BoxSpec[]; strips: StripSpec[] } {
+  return { colliders: trackColliders(frames, opts, frames.length > 2 ? NET_DROP : 0), strips: frames.length > 2 ? [trackStrip(frames, opts)] : [] };
+}
+
 /** Box-Collider-Kette (Boden + Wände) entlang der Frames. */
-export function trackColliders(frames: Frame[], opts: TrackOpts = {}): BoxSpec[] {
+export function trackColliders(frames: Frame[], opts: TrackOpts = {}, floorDrop = 0): BoxSpec[] {
   const w = (opts.width ?? TRACK_W) / 2;
   const h = opts.wallH ?? TRACK_H;
   const T = TRACK_T;
@@ -207,7 +239,7 @@ export function trackColliders(frames: Frame[], opts: TrackOpts = {}): BoxSpec[]
     for (const s of [-(w + T), w + T]) {
       len = Math.max(len, at(f0, s, 0, tmpA).distanceTo(at(f1, s, 0, tmpB)));
     }
-    const mid = new THREE.Vector3().addVectors(f0.p, f1.p).multiplyScalar(0.5).addScaledVector(up, -T / 2);
+    const mid = new THREE.Vector3().addVectors(f0.p, f1.p).multiplyScalar(0.5).addScaledVector(up, -T / 2 - floorDrop);
     out.push({ pos: mid.toArray() as Vec3, half: [len / 2 + 0.012, T / 2, w + T], quat, friction, restitution });
 
     for (const sgn of [-1, 1]) {
@@ -219,7 +251,7 @@ export function trackColliders(frames: Frame[], opts: TrackOpts = {}): BoxSpec[]
       const b = at(f1, s, u, new THREE.Vector3());
       const c = a.clone().add(b).multiplyScalar(0.5);
       const l = a.distanceTo(b);
-      out.push({ pos: c.toArray() as Vec3, half: [l / 2 + 0.006, (h + T) / 2, T / 2], quat, friction: 0.2, restitution: 0.2 });
+      out.push({ pos: c.toArray() as Vec3, half: [l / 2 + 0.006, (h + T) / 2, T / 2], quat, friction: 0, restitution: 0.2 });
     }
   }
   return out;

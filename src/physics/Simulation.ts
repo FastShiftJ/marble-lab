@@ -9,6 +9,8 @@ import { MARBLES, isMarbleType, type MarbleType } from './marbles';
 
 export const PHYSICS_DT = 1 / 60;
 export const GRAVITY = 13;
+/** Physik-Unterschritte je 60-Hz-Schritt (stabilere Kontakte bei hohen Geschwindigkeiten). */
+export const SUBSTEPS = 1;
 
 export function partWorldPos(p: Pick<PartInstance, 'x' | 'y' | 'z'>, out = new THREE.Vector3()): THREE.Vector3 {
   return out.set(p.x, p.y * LEVEL_H, p.z);
@@ -87,7 +89,7 @@ export class Simulation implements SimApi {
 
   constructor(parts: PartInstance[], opts: SimOptions = {}) {
     this.world = new RAPIER.World({ x: 0, y: -GRAVITY, z: 0 });
-    this.world.timestep = PHYSICS_DT;
+    this.world.timestep = PHYSICS_DT / SUBSTEPS;
     this.world.numSolverIterations = 6;
     this.world.integrationParameters.maxCcdSubsteps = 2;
 
@@ -124,12 +126,20 @@ export class Simulation implements SimApi {
         .setRotation({ x: b.quat[0], y: b.quat[1], z: b.quat[2], w: b.quat[3] })
         .setFriction(b.friction ?? 0.7)
         .setRestitution(b.restitution ?? 0.1);
+      // Reibungsfreie Führungswände: Min-Regel, damit die Murmel-Reibung nicht hineingemittelt wird
+      if (b.friction === 0) desc.setFrictionCombineRule(RAPIER.CoefficientCombineRule.Min);
       const col = this.world.createCollider(desc, body);
       if (b.tag) {
         const list = tagged.get(b.tag) ?? [];
         list.push(col);
         tagged.set(b.tag, list);
       }
+    }
+    for (const st of spec.strips ?? []) {
+      const desc = RAPIER.ColliderDesc.trimesh(new Float32Array(st.verts), new Uint32Array(st.indices), RAPIER.TriMeshFlags.FIX_INTERNAL_EDGES)
+        .setFriction(st.friction ?? 0.7)
+        .setRestitution(st.restitution ?? 0.1);
+      this.world.createCollider(desc, body);
     }
     const rt: PartRT = { inst, def, pos, quat, inv: quat.clone().invert(), zones: spec.zones, tagged, state: {} };
     this.parts.push(rt);
@@ -150,6 +160,7 @@ export class Simulation implements SimApi {
       RAPIER.RigidBodyDesc.dynamic()
         .setTranslation(p.x, p.y, p.z)
         .setLinvel(v.x, v.y, v.z)
+        .setAngvel(new THREE.Vector3(0, 1, 0).cross(v).multiplyScalar(1 / MARBLE_R))
         .setCcdEnabled(true)
         .setLinearDamping(spec.linearDamping)
         .setAngularDamping(spec.angularDamping)
@@ -197,8 +208,15 @@ export class Simulation implements SimApi {
     for (const c of rt?.tagged.get(tag) ?? []) c.setEnabled(enabled);
   }
 
+  /** Drall passend zum Rollen ohne Rutschen auf waagrechtem Untergrund: ω = (n × v) / r. */
+  private setRolling(m: MarbleRT, v: THREE.Vector3): void {
+    const w = new THREE.Vector3(0, 1, 0).cross(v).multiplyScalar(1 / MARBLE_R);
+    m.body.setAngvel({ x: w.x, y: w.y, z: w.z }, true);
+  }
+
   teleport(m: MarbleHandle, p: THREE.Vector3, v: THREE.Vector3): void {
     const mr = m as MarbleRT;
+    this.setRolling(mr, v);
     mr.body.setTranslation({ x: p.x, y: p.y, z: p.z }, true);
     mr.body.setLinvel({ x: v.x, y: v.y, z: v.z }, true);
     mr.curP.copy(p);
@@ -232,7 +250,7 @@ export class Simulation implements SimApi {
       m.prevP.copy(m.curP);
       m.prevQ.copy(m.curQ);
     }
-    this.world.step();
+    for (let i = 0; i < SUBSTEPS; i++) this.world.step();
     this.time += PHYSICS_DT;
     for (const m of this.marbles) this.updateMarble(m);
   }
@@ -331,9 +349,10 @@ export class Simulation implements SimApi {
           entered: !m.inZones.has(key),
           localPos: local.clone(),
           localVel,
-          setLocalVel: (nv) => {
+          setLocalVel: (nv, roll) => {
             const w = nv.clone().applyQuaternion(rt.quat);
             m.body.setLinvel({ x: w.x, y: w.y, z: w.z }, true);
+            if (roll) this.setRolling(m, w);
           },
           setLocalPos: (np) => {
             const w = np.clone().applyQuaternion(rt.quat).add(rt.pos);

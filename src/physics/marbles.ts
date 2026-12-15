@@ -29,7 +29,7 @@ export const MARBLES: Record<MarbleType, MarbleSpec> = {
   },
   rubber: {
     type: 'rubber', name: 'Gummi', description: 'Hüpft wild – Trampoline lieben sie.',
-    density: 1.2, friction: 1.0, restitution: 0.82, linearDamping: 0.03, angularDamping: 0.35,
+    density: 1.2, friction: 1.0, restitution: 0.72, linearDamping: 0.03, angularDamping: 0.35,
     boost: 1, bounce: 1.25, color: '#ff5a5f',
   },
   wood: {

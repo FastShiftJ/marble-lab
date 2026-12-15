@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { makeFrames, samplePath, trackColliders, trackMesh } from './track';
+import { makeFrames, samplePath, trackMesh, trackPhysics } from './track';
 import { LEVEL_H, type PartDef } from './types';
 
 // Weiches Gefälle über eine Zelle, eine Ebene tiefer (Smoothstep → tangential an beiden Enden).
@@ -14,5 +14,5 @@ export const slope: PartDef = {
   icon: '<path d="M3 6c6 0 9 12 18 12M3 11c5 0 8 10 13 10"/>',
   cells: [[0, 0, 0], [0, -1, 0]],
   buildVisual: (_p, mats) => trackMesh(frames, {}, mats),
-  buildPhysics: () => ({ colliders: trackColliders(frames), zones: [] }),
+  buildPhysics: () => ({ ...trackPhysics(frames), zones: [] }),
 };

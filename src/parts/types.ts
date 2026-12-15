@@ -47,8 +47,20 @@ export interface ZoneSpec {
   max: Vec3;
 }
 
+/**
+ * Flacher Boden-Kollisionsstreifen (wenige Dreiecke) für gekrümmte Bahnen. Wird mit
+ * FIX_INTERNAL_EDGES angelegt, damit die Murmel an Segmentnähten nicht ausgebremst wird.
+ */
+export interface StripSpec {
+  verts: number[];
+  indices: number[];
+  friction?: number;
+  restitution?: number;
+}
+
 export interface PhysicsSpec {
   colliders: BoxSpec[];
+  strips?: StripSpec[];
   zones: ZoneSpec[];
 }
 
@@ -61,7 +73,8 @@ export interface ZoneContext {
   /** Position/Geschwindigkeit der Murmel im lokalen Koordinatensystem des Teils (bereits um Rotation bereinigt, relativ zum Anker). */
   localPos: Vector3;
   localVel: Vector3;
-  setLocalVel(v: Vector3): void;
+  /** Setzt die Geschwindigkeit; mit roll=true auch den passenden Rolldrall (kein Rutschen). */
+  setLocalVel(v: Vector3, roll?: boolean): void;
   setLocalPos(p: Vector3): void;
   marble: MarbleHandle;
   dt: number;
