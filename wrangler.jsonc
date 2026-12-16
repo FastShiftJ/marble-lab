@@ -1,0 +1,10 @@
+{
+  // Cloudflare Workers (statische Assets): liefert den Vite-Build aus dist/ aus.
+  // Build-Befehl in Cloudflare: npm run build · Deploy-Befehl: npx wrangler deploy
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "marble-lab",
+  "compatibility_date": "2025-12-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}

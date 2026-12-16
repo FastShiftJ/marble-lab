@@ -26,11 +26,20 @@ npm run dev
 | `npm run levels` | Level aus `scripts/levels.ts` erzeugen und mit der echten Physik prüfen |
 | `npm run verify-levels` | Prüfen, ob alle Level lösbar sind und die JSON-Dateien zur Quelle passen |
 
-## Deployment auf Cloudflare Pages
+## Deployment auf Cloudflare
 
-Das Spiel ist rein statisch. In Cloudflare Pages:
+Das Spiel ist rein statisch. Beide Wege funktionieren:
 
-1. Repository verbinden (oder `dist/` per Direct Upload / `wrangler pages deploy dist` hochladen)
+**Workers (neuer Standard im Dashboard: Workers & Pages → Create → Import a repository):**
+
+- **Project name:** `marble-lab` (muss zu `name` in `wrangler.jsonc` passen)
+- **Build command** (unter *Advanced settings*): `npm run build`
+- **Deploy command:** `npx wrangler deploy`
+- `wrangler.jsonc` liefert den Ordner `dist/` als statische Assets aus.
+
+**Pages:**
+
+1. Repository verbinden (oder `dist/` per Direct Upload hochladen)
 2. **Build command:** `npm run build`
 3. **Build output directory:** `dist`
 4. Optional die Umgebungsvariable `NODE_VERSION` auf `22` setzen
