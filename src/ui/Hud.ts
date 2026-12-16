@@ -56,7 +56,7 @@ export class Hud {
 
   constructor(parent: HTMLElement, opts: HudOptions, private cb: HudCallbacks) {
     const B = (cls: string, ic: string, title: string, fn: () => void, label?: string) =>
-      h<'button'>(`button.btn.${cls}`, { title, 'aria-label': title, onclick: () => fn() }, icon(ic), label ?? null);
+      h<'button'>(`button.btn.${cls}`, { title, 'aria-label': title, onclick: () => fn() }, icon(ic), label ? h('span.lbl', {}, label) : null);
 
     // Oben links: Zurück + Titel
     const titleCard = h('div.title-card.glass', {},
@@ -117,6 +117,21 @@ export class Hud {
       dock.append(btn);
     });
     this.selSlot = h('div');
+    // Mausrad scrollt die Bauleiste horizontal (statt die Kamera zu zoomen)
+    dock.addEventListener('wheel', (e) => {
+      if (dock.scrollWidth <= dock.clientWidth) return;
+      e.preventDefault();
+      dock.scrollLeft += Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    }, { passive: false });
+    // Ausblend-Kanten zeigen, dass die Leiste scrollbar ist
+    const edges = () => {
+      dock.classList.toggle('scroll-l', dock.scrollLeft > 4);
+      dock.classList.toggle('scroll-r', dock.scrollLeft + dock.clientWidth < dock.scrollWidth - 4);
+    };
+    dock.addEventListener('scroll', edges, { passive: true });
+    window.addEventListener('resize', edges);
+    this.offResize = () => window.removeEventListener('resize', edges);
+    requestAnimationFrame(edges);
     this.dockWrap = h('div.dock-wrap', {}, this.selSlot, dock);
 
     // Laufleiste (während der Simulation)
@@ -247,7 +262,10 @@ export class Hud {
     this.toastTimer = window.setTimeout(() => this.toastEl.classList.remove('show'), ms);
   }
 
+  private offResize: () => void = () => {};
+
   dispose(): void {
+    this.offResize();
     clearTimeout(this.toastTimer);
     this.el.remove();
   }
